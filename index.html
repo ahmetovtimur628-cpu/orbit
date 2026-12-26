@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeede9">
+  <title>Orbit — беспроводные наушники | tono.</title>
+  <link rel="stylesheet" href="tono.css">
+  <script defer src="three.min.js"></script>
+  <script defer src="orbit-band.js"></script>
+  <script defer src="orbit-driver.js"></script>
+  <script defer src="orbit-model.js"></script>
+  <script defer src="orbit-stage.js"></script>
+  <script defer src="tono.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero" id="overview" aria-label="Наушники Orbit">
+      <header>
+        <a class="brand" href="#overview" aria-label="tono, на главную">tono<span>.</span></a>
+        <nav>
+          <a href="#overview" aria-current="page">Обзор</a>
+          <a href="#listen">Звучание</a>
+          <a href="#spec">Характеристики</a>
+        </nav>
+        <a class="listen-link" href="#listen" aria-label="Слушать демо">
+          <svg viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 2v20M16.5 7v10M21 10v4"/></svg>
+        </a>
+        <button id="bag" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24"><path d="M4.5 7.5h15l1 14h-17z M8.5 9V6a3.5 3.5 0 0 1 7 0v3"/></svg>
+          <span>Корзина</span><b id="quantity">0</b>
+        </button>
+      </header>
+      <div class="stage">
+        <h1>ORBIT</h1>
+        <div class="ground"></div>
+        <img id="fallback" src="orbit-preview.png" alt="Наушники Orbit графитового цвета">
+        <canvas id="model" tabindex="0" aria-label="3D-модель наушников. Вращайте пальцем, мышью или стрелками."></canvas>
+        <div class="hint">
+          <svg viewBox="0 0 32 20"><path d="M6 4c-9 4-5 11 10 11 14 0 19-7 10-11M12 11l4 4-4 4"/></svg>
+          <span>Вращайте модель</span>
+        </div>
+      </div>
+      <div class="control-bar">
+        <div class="colors">
+          <div class="caption">Цвет <strong id="shade" aria-live="polite">Графит</strong></div>
+          <div class="options" aria-label="Выберите цвет"></div>
+        </div>
+        <div class="tools" aria-label="Управление 3D">
+          <button id="reset" title="Исходный ракурс" aria-label="Исходный ракурс">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>
+          </button>
+          <button id="split" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+            <span>Разобрать</span>
+          </button>
+          <button id="zoom" title="Увеличить" aria-label="Увеличить" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+          </button>
+          <button id="expand" title="На весь экран" aria-label="На весь экран" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+          </button>
+        </div>
+        <div class="buy">
+          <div class="price">12 990 ₽</div>
+          <button class="primary" id="add">В корзину <span>＋</span></button>
+        </div>
+      </div>
+      <div class="details" hidden>
+        <button aria-pressed="true">Все</button>
+        <button aria-pressed="false">Амбушюр</button>
+        <button aria-pressed="false">Сетка</button>
+        <button aria-pressed="false">Динамик</button>
+        <button aria-pressed="false">Корпус</button>
+      </div>
+    </section>
+    <section id="listen">
+      <img src="orbit-listen.png" loading="lazy" alt="Человек в наушниках Orbit">
+      <div class="sound">
+        <p class="eyebrow">Демо эквалайзера</p>
+        <h2>Слушай<br>по-своему<span>.</span></h2>
+        <p>Один трек, три профиля. Переключай их прямо во время прослушивания.</p>
+        <div class="player">
+          <button id="play" aria-label="Слушать" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path class="triangle" d="M6 3.5v17L21 12z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+          </button>
+          <div class="timeline">
+            <div class="progress-label"><b>Orbit — Pulse</b><time>0:00 / 0:24</time></div>
+            <div class="seek">
+              <canvas id="wave" aria-hidden="true"></canvas>
+              <input id="seek" aria-label="Позиция в треке" type="range" min="0" max="24" step="0.05" value="0">
+            </div>
+          </div>
+        </div>
+        <div id="presets">
+          <button aria-pressed="true">Баланс</button>
+          <button aria-pressed="false">Глубокий бас</button>
+          <button aria-pressed="false">Детали</button>
+        </div>
+        <p id="audio-error" role="status" hidden></p>
+      </div>
+    </section>
+    <section id="spec">
+      <h2>Характеристики<span>.</span></h2>
+      <dl>
+        <div><dt>Формат</dt><dd>Полноразмерные, закрытые</dd></div>
+        <div><dt>Динамики</dt><dd>40 мм</dd></div>
+        <div><dt>Шумоподавление</dt><dd>Активное, с режимом прозрачности</dd></div>
+        <div><dt>Автономность</dt><dd>До 48 часов</dd></div>
+        <div><dt>Подключение</dt><dd>Bluetooth 5.3, USB-C</dd></div>
+        <div><dt>Вес</dt><dd>240 г</dd></div>
+        <div><dt>В комплекте</dt><dd>Наушники и кабель USB-C</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#overview">tono<span>.</span></a>
+    <span>Демо-магазин · Концепт Тимура</span>
+    <a href="#overview">Наверх ↑</a>
+  </footer>
+  <dialog aria-labelledby="cart-title">
+    <div class="line"><h2 id="cart-title">Корзина</h2><button id="close" aria-label="Закрыть">×</button></div>
+    <div id="items"></div>
+    <p id="summary" aria-live="polite"></p>
+    <button class="primary" id="order">Оформить демо-заказ ↗</button>
+    <p class="notice">Демонстрация без оплаты и доставки</p>
+  </dialog>
+</body>
+</html>
